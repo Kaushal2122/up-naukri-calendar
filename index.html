@@ -1,14 +1,17 @@
 <!doctype html>
-<html lang="hi">
+<html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#173b32"><meta name="description" content="उत्तर प्रदेश सरकारी भर्ती कैलेंडर">
-<link rel="manifest" href="manifest.json"><title>UP Naukri Calendar</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173b32">
+<meta name="description" content="Uttar Pradesh Government Recruitment Calendar">
+<link rel="manifest" href="manifest.json">
+<title>UP Naukri Calendar</title>
 <style>
 :root{--green:#8cc63f;--dark:#173b32;--ink:#18251f;--muted:#64736b;--bg:#f4f7f4;--card:#fff;--line:#e3eae4}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}
 header{background:linear-gradient(135deg,#173b32,#245a49);color:#fff;padding:22px 16px 26px;border-radius:0 0 24px 24px}
-.wrap{max-width:900px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:11px}.logo{width:46px;height:46px;border-radius:15px;background:var(--green);display:grid;place-items:center;color:#173b32;font-size:25px;font-weight:900}.brand h1{font-size:20px;margin:0}.brand small{opacity:.8}.login{border:1px solid #ffffff70;color:#fff;background:#ffffff12;padding:9px 13px;border-radius:12px;font-weight:650}
+.wrap{max-width:900px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:11px}.logo{width:46px;height:46px;border-radius:15px;background:var(--green);display:grid;place-items:center;color:#173b32;font-size:25px;font-weight:900}.brand h1{font-size:20px;margin:0}.brand small{opacity:.8}.head-actions{display:flex;align-items:center;gap:8px}.login,.lang{border:1px solid #ffffff70;color:#fff;background:#ffffff12;padding:9px 12px;border-radius:12px;font-weight:650;white-space:nowrap}.lang{background:#fff;color:var(--dark);border-color:#fff}
 .hero{margin-top:22px}.hero h2{font-size:25px;margin:0 0 6px}.hero p{margin:0;color:#d7e6dc;font-size:14px}
 main{padding:16px;max-width:900px;margin:auto}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:-4px}.stat{background:#fff;border:1px solid var(--line);border-radius:15px;padding:13px}.stat b{display:block;font-size:21px;color:var(--dark)}.stat span{font-size:11px;color:var(--muted)}
 .section{margin-top:20px}.section h3{margin:0 0 10px;font-size:16px}.filters{display:grid;grid-template-columns:1fr 1fr;gap:9px}.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:inherit}
@@ -16,39 +19,86 @@ main{padding:16px;max-width:900px;margin:auto}.stats{display:grid;grid-template-
 .calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:10px}.dow{text-align:center;color:var(--muted);font-size:11px;padding:5px}.day{min-height:42px;border:1px solid var(--line);background:#fff;border-radius:10px;display:grid;place-items:center;position:relative;font-size:13px}.day.has:after{content:"";position:absolute;bottom:5px;width:5px;height:5px;border-radius:50%;background:#70a82e}.day.today{outline:2px solid var(--green);font-weight:800}.day.empty{background:transparent;border:0}
 .job{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}.jobhead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.job h4{margin:0 0 5px;font-size:15px}.meta{font-size:12px;color:var(--muted);line-height:1.6}.tag{font-size:10px;font-weight:750;padding:5px 8px;border-radius:20px;background:#edf6e4;color:#3c6820;white-space:nowrap}.tag.demo{background:#fff2d9;color:#815400}.expand{margin-top:12px;width:100%;border:0;background:#edf4ed;color:var(--dark);padding:11px;border-radius:11px;font-weight:750;text-align:left;display:flex;justify-content:space-between}.details{display:none;padding-top:10px}.details.open{display:block}.action{display:block;text-decoration:none;text-align:center;margin:8px 0;padding:11px;border-radius:10px;background:var(--dark);color:white;font-weight:650;font-size:13px}.action.secondary{background:#edf4ed;color:var(--dark)}.note{background:#fff8e9;border:1px solid #f1dfb5;color:#6d531e;border-radius:13px;padding:12px;font-size:12px;line-height:1.55}.emptymsg{text-align:center;color:var(--muted);padding:25px}.footer{text-align:center;color:var(--muted);font-size:11px;padding:25px 10px}
 @media(min-width:650px){.filters{grid-template-columns:repeat(4,1fr)}.hero h2{font-size:30px}.day{min-height:58px}}
-</style></head>
+@media(max-width:420px){.brand small{font-size:10px}.brand h1{font-size:17px}.logo{width:40px;height:40px}.head-actions{gap:5px}.login,.lang{padding:8px 9px;font-size:11px}}
+</style>
+</head>
 <body>
 <header><div class="wrap">
- <div class="top"><div class="brand"><div class="logo">उ</div><div><h1>UP Naukri Calendar</h1><small>उत्तर प्रदेश सरकारी भर्ती पोर्टल</small></div></div><button class="login" id="loginBtn">Login / Alerts</button></div>
- <div class="hero"><h2>सरकारी नौकरी की हर जानकारी,<br>एक ही स्थान पर।</h2><p>भर्ती खोजें · तारीखें देखें · आधिकारिक सूचना तक पहुंचें</p></div>
+ <div class="top">
+  <div class="brand"><div class="logo">UP</div><div><h1>UP Naukri Calendar</h1><small id="brandSub">Uttar Pradesh Government Recruitment Portal</small></div></div>
+  <div class="head-actions"><button class="lang" id="langBtn" type="button">हिंदी</button><button class="login" id="installBtn" type="button" hidden>Install App</button><button class="login" id="loginBtn" type="button">Login / Alerts</button></div>
+ </div>
+ <div class="hero"><h2 id="heroTitle">Government job updates,<br>all in one place.</h2><p id="heroSub">Find recruitments · Track dates · Access official notices</p></div>
 </div></header>
 <main>
- <div class="stats"><div class="stat"><b id="total">—</b><span>दिखाई गई भर्तियां</span></div><div class="stat"><b id="open">—</b><span>आवेदन खुले</span></div><div class="stat"><b>24×7</b><span>जानकारी उपलब्ध</span></div></div>
- <section class="section"><h3>भर्ती खोजें और फ़िल्टर करें</h3><div class="filters">
-  <select class="field" id="group"><option value="">सभी Groups</option><option>Group A</option><option>Group B Gazetted</option><option>Group B Non-Gazetted</option><option>Group C</option><option>Group D</option></select>
-  <select class="field" id="dept"><option value="">सभी विभाग</option><option>UPPSC</option><option>UPSSSC</option><option>UP Police</option><option>Engineering</option><option>Education</option><option>Health</option></select>
-  <select class="field" id="status"><option value="">सभी स्थितियां</option><option>Open</option><option>Upcoming</option><option>Closed</option><option>Result</option></select>
-  <input class="field" id="search" placeholder="पद / भर्ती खोजें…">
+ <div class="stats"><div class="stat"><b id="total">—</b><span id="statTotal">Recruitments listed</span></div><div class="stat"><b id="open">—</b><span id="statOpen">Applications open</span></div><div class="stat"><b>24×7</b><span id="statAvail">Information access</span></div></div>
+ <section class="section"><h3 id="filterTitle">Find and filter recruitments</h3><div class="filters">
+  <select class="field" id="group"><option value="" data-en="All Groups" data-hi="सभी समूह">All Groups</option><option>Group A</option><option>Group B Gazetted</option><option>Group B Non-Gazetted</option><option>Group C</option><option>Group D</option></select>
+  <select class="field" id="dept"><option value="" data-en="All Departments" data-hi="सभी विभाग">All Departments</option><option>UPPSC</option><option>UPSSSC</option><option>UP Police</option><option>Engineering</option><option>Education</option><option>Health</option></select>
+  <select class="field" id="status"><option value="" data-en="All Statuses" data-hi="सभी स्थितियां">All Statuses</option><option value="Open">Open</option><option value="Upcoming">Upcoming</option><option value="Closed">Closed</option><option value="Result">Result</option></select>
+  <input class="field" id="search" placeholder="Search post / recruitment…">
  </div></section>
- <section class="section"><div class="monthbar"><button id="prev" aria-label="पिछला महीना">‹</button><div class="monthname" id="month"></div><button id="next" aria-label="अगला महीना">›</button></div><div class="calendar" id="calendar"></div></section>
- <section class="section"><h3>भर्ती सूची</h3><div id="jobs"></div></section>
- <div class="note"><b>डेटा की पारदर्शिता:</b> इस शुरुआती संस्करण में उदाहरण के लिए डेमो रिकॉर्ड हैं, वास्तविक सक्रिय भर्तियां नहीं। किसी भर्ती की तारीख, पात्रता या लिंक को आधिकारिक विज्ञापन से सत्यापित किए बिना अंतिम न मानें।</div>
- <div class="footer">UP Naukri Calendar · सार्वजनिक सूचना पोर्टल · किसी सरकारी विभाग की आधिकारिक वेबसाइट नहीं</div>
+ <section class="section"><div class="monthbar"><button id="prev" aria-label="Previous month">‹</button><div class="monthname" id="month"></div><button id="next" aria-label="Next month">›</button></div><div class="calendar" id="calendar"></div></section>
+ <section class="section"><h3 id="listTitle">Recruitment list</h3><div id="jobs"></div></section>
+ <div class="note"><b id="noteTitle">Data transparency:</b> <span id="noteText">This starter version contains demo records for illustration only, not actual active vacancies. Do not rely on any date, eligibility detail or link until verified against the official notification.</span></div>
+ <div class="footer" id="footerText">UP Naukri Calendar · Public information portal · Not an official government website</div>
 </main>
 <script>
 const jobs=[
- {name:"Assistant Engineer – Mechanical",dept:"UPPSC",group:"Group B Gazetted",date:"2027-02-10",last:"2027-03-12",status:"Upcoming",note:"डेमो रिकॉर्ड — वास्तविक अधिसूचना नहीं"},
- {name:"Junior Engineer – Mechanical",dept:"UPSSSC",group:"Group B Non-Gazetted",date:"2027-04-06",last:"2027-05-06",status:"Upcoming",note:"डेमो रिकॉर्ड — वास्तविक अधिसूचना नहीं"},
- {name:"Police Constable",dept:"UP Police",group:"Group C",date:"2027-01-18",last:"2027-02-18",status:"Upcoming",note:"डेमो रिकॉर्ड — वास्तविक अधिसूचना नहीं"},
- {name:"Assistant Teacher",dept:"Education",group:"Group C",date:"2027-06-15",last:"2027-07-15",status:"Upcoming",note:"डेमो रिकॉर्ड — वास्तविक अधिसूचना नहीं"},
- {name:"Staff Nurse",dept:"Health",group:"Group B Non-Gazetted",date:"2027-08-03",last:"2027-09-03",status:"Upcoming",note:"डेमो रिकॉर्ड — वास्तविक अधिसूचना नहीं"}
+ {name:"Assistant Engineer – Mechanical",dept:"UPPSC",group:"Group B Gazetted",date:"2027-02-10",last:"2027-03-12",status:"Upcoming"},
+ {name:"Junior Engineer – Mechanical",dept:"UPSSSC",group:"Group B Non-Gazetted",date:"2027-04-06",last:"2027-05-06",status:"Upcoming"},
+ {name:"Police Constable",dept:"UP Police",group:"Group C",date:"2027-01-18",last:"2027-02-18",status:"Upcoming"},
+ {name:"Assistant Teacher",dept:"Education",group:"Group C",date:"2027-06-15",last:"2027-07-15",status:"Upcoming"},
+ {name:"Staff Nurse",dept:"Health",group:"Group B Non-Gazetted",date:"2027-08-03",last:"2027-09-03",status:"Upcoming"}
 ];
-const $=id=>document.getElementById(id);let view=new Date(2027,0,1);
-const fmt=s=>new Date(s+"T00:00:00").toLocaleDateString("hi-IN",{day:"numeric",month:"short",year:"numeric"});
+const translations={
+ en:{install:"Install App",brandSub:"Uttar Pradesh Government Recruitment Portal",heroTitle:"Government job updates,<br>all in one place.",heroSub:"Find recruitments · Track dates · Access official notices",statTotal:"Recruitments listed",statOpen:"Applications open",statAvail:"Information access",filterTitle:"Find and filter recruitments",allGroups:"All Groups",allDepartments:"All Departments",allStatuses:"All Statuses",search:"Search post / recruitment…",prev:"Previous month",next:"Next month",listTitle:"Recruitment list",noteTitle:"Data transparency:",noteText:"This starter version contains demo records for illustration only, not actual active vacancies. Do not rely on any date, eligibility detail or link until verified against the official notification.",footer:"UP Naukri Calendar · Public information portal · Not an official government website",days:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],expand:"View recruitment details",notification:"Notification PDF",syllabus:"Syllabus",apply:"Apply Now",eligibility:"Eligibility & Age Limit",dates:"Important Dates",selection:"Selection Process",reminder:"Set Reminder",status:"Status",notificationDate:"Notification",lastDate:"Last date",demo:"Demo",demoNote:"Demo record — not an actual notification",empty:"No recruitments found for these filters.",dayTitle:"Recruitment notice on this date",demoAlert:"This is a demo button. Official PDFs and application links will be available after verified recruitment data is added.",loginAlert:"Login and alerts will be added in a future update.",statuses:{Open:"Open",Upcoming:"Upcoming",Closed:"Closed",Result:"Result"}},
+ hi:{install:"ऐप इंस्टॉल करें",brandSub:"उत्तर प्रदेश सरकारी भर्ती पोर्टल",heroTitle:"सरकारी नौकरी की हर जानकारी,<br>एक ही स्थान पर।",heroSub:"भर्ती खोजें · तारीखें देखें · आधिकारिक सूचना तक पहुंचें",statTotal:"दिखाई गई भर्तियां",statOpen:"आवेदन खुले",statAvail:"24×7 जानकारी उपलब्ध",filterTitle:"भर्ती खोजें और फ़िल्टर करें",allGroups:"सभी समूह",allDepartments:"सभी विभाग",allStatuses:"सभी स्थितियां",search:"पद / भर्ती खोजें…",prev:"पिछला महीना",next:"अगला महीना",listTitle:"भर्ती सूची",noteTitle:"डेटा की पारदर्शिता:",noteText:"इस शुरुआती संस्करण में केवल उदाहरण के लिए डेमो रिकॉर्ड हैं, वास्तविक सक्रिय भर्तियां नहीं। किसी तारीख, पात्रता या लिंक पर आधिकारिक अधिसूचना से सत्यापन किए बिना भरोसा न करें।",footer:"UP Naukri Calendar · सार्वजनिक सूचना पोर्टल · किसी सरकारी विभाग की आधिकारिक वेबसाइट नहीं",days:["रवि","सोम","मंगल","बुध","गुरु","शुक्र","शनि"],expand:"भर्ती की पूरी जानकारी देखें",notification:"अधिसूचना PDF",syllabus:"पाठ्यक्रम",apply:"अभी आवेदन करें",eligibility:"पात्रता और आयु सीमा",dates:"महत्वपूर्ण तिथियां",selection:"चयन प्रक्रिया",reminder:"रिमाइंडर सेट करें",status:"स्थिति",notificationDate:"अधिसूचना",lastDate:"अंतिम तिथि",demo:"डेमो",demoNote:"डेमो रिकॉर्ड — वास्तविक अधिसूचना नहीं",empty:"इस फ़िल्टर में कोई भर्ती नहीं मिली।",dayTitle:"इस दिन भर्ती सूचना",demoAlert:"यह डेमो बटन है। सत्यापित भर्ती डेटा जोड़ने के बाद आधिकारिक PDF और आवेदन लिंक उपलब्ध होंगे।",loginAlert:"लॉगिन और अलर्ट की सुविधा अगले अपडेट में जोड़ी जाएगी।",statuses:{Open:"खुले हैं",Upcoming:"आगामी",Closed:"बंद",Result:"परिणाम"}}
+};
+const $=id=>document.getElementById(id);
+let lang=localStorage.getItem("upnc-language")||"en";
+let view=new Date(2027,0,1);
+const t=()=>translations[lang];
+const fmt=s=>new Date(s+"T00:00:00").toLocaleDateString(lang==="hi"?"hi-IN":"en-IN",{day:"numeric",month:"short",year:"numeric"});
+function applyLanguage(){
+ const x=t();$("installBtn").textContent=x.install;document.documentElement.lang=lang;
+ ["brandSub","heroSub","statTotal","statOpen","statAvail","filterTitle","listTitle","footerText"].forEach(id=>$(id).textContent=x[id]);
+ $("heroTitle").innerHTML=x.heroTitle;$("noteTitle").textContent=x.noteTitle;$("noteText").textContent=x.noteText;
+ $("langBtn").textContent=lang==="en"?"हिंदी":"English";
+ $("search").placeholder=x.search;$("prev").setAttribute("aria-label",x.prev);$("next").setAttribute("aria-label",x.next);
+ const options={group:[x.allGroups,"Group A","Group B Gazetted","Group B Non-Gazetted","Group C","Group D"],dept:[x.allDepartments,"UPPSC","UPSSSC","UP Police","Engineering","Education","Health"],status:[x.allStatuses,"Open","Upcoming","Closed","Result"]};
+ Object.entries(options).forEach(([id,labels])=>{const el=$(id);[...el.options].forEach((o,i)=>{if(i===0)o.textContent=labels[0];else if(id==="status")o.textContent=x.statuses[o.value];else o.textContent=labels[i]})});
+ render();
+}
 function filtered(){return jobs.filter(j=>(!$("group").value||j.group===$("group").value)&&(!$("dept").value||j.dept===$("dept").value)&&(!$("status").value||j.status===$("status").value)&&(! $("search").value||(`${j.name} ${j.dept} ${j.group}`).toLowerCase().includes($("search").value.toLowerCase())))}
-function renderCalendar(){let y=view.getFullYear(),m=view.getMonth(),first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();$("month").textContent=view.toLocaleDateString("en-IN",{month:"long",year:"numeric"});let out=["रवि","सोम","मंगल","बुध","गुरु","शुक्र","शनि"].map(x=>`<div class="dow">${x}</div>`).join("");for(let i=0;i<first;i++)out+='<div class="day empty"></div>';for(let d=1;d<=days;d++){let key=`${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`,has=filtered().some(j=>j.date===key);out+=`<div class="day ${has?"has":""}" title="${has?"इस दिन भर्ती सूचना":""}">${d}</div>`}$("calendar").innerHTML=out}
-function render(){let list=filtered();$("total").textContent=list.length;$("open").textContent=list.filter(j=>j.status==="Open").length;renderCalendar();$("jobs").innerHTML=list.length?list.map((j,i)=>`<article class="job"><div class="jobhead"><div><h4>${j.name}</h4><div class="meta">${j.dept} · ${j.group}<br>Notification: ${fmt(j.date)} · Last date: ${fmt(j.last)}</div></div><span class="tag demo">Demo</span></div><button class="expand" data-i="${i}">भर्ती की पूरी जानकारी <span>⌄</span></button><div class="details" id="detail${i}"><div class="meta">${j.note}<br>स्थिति: ${j.status}</div><a class="action" href="#" onclick="demoAlert(event)">Notification PDF</a><a class="action secondary" href="#" onclick="demoAlert(event)">Syllabus</a><a class="action" href="#" onclick="demoAlert(event)">Apply Now</a><a class="action secondary" href="#" onclick="demoAlert(event)">Eligibility & Age Limit</a><a class="action secondary" href="#" onclick="demoAlert(event)">Important Dates</a><a class="action secondary" href="#" onclick="demoAlert(event)">Selection Process</a><a class="action secondary" href="#" onclick="demoAlert(event)">Set Reminder</a></div></article>`).join(""):'<div class="emptymsg">इस फ़िल्टर में कोई भर्ती नहीं मिली।</div>';document.querySelectorAll(".expand").forEach(b=>b.onclick=()=> $("detail"+b.dataset.i).classList.toggle("open"))}
-function demoAlert(e){e.preventDefault();alert("यह डेमो बटन है। वास्तविक सरकारी PDF और Apply लिंक आधिकारिक भर्ती डेटा जोड़ने के बाद उपलब्ध होंगे।")}
-["group","dept","status","search"].forEach(id=>$(id).addEventListener("input",render));$("prev").onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);renderCalendar()};$("next").onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);renderCalendar()};$("loginBtn").onclick=()=>alert("अलर्ट के लिए Login सुविधा अगले चरण में authentication service से जोड़ी जाएगी।");render();
+function renderCalendar(){const x=t(),y=view.getFullYear(),m=view.getMonth(),first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();$("month").textContent=view.toLocaleDateString(lang==="hi"?"hi-IN":"en-IN",{month:"long",year:"numeric"});let out=x.days.map(d=>`<div class="dow">${d}</div>`).join("");for(let i=0;i<first;i++)out+='<div class="day empty"></div>';for(let d=1;d<=days;d++){let key=`${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`,has=filtered().some(j=>j.date===key);out+=`<div class="day ${has?"has":""}" title="${has?x.dayTitle:""}">${d}</div>`}$("calendar").innerHTML=out}
+function render(){const x=t(),list=filtered();$("total").textContent=list.length;$("open").textContent=list.filter(j=>j.status==="Open").length;renderCalendar();$("jobs").innerHTML=list.length?list.map((j,i)=>`<article class="job"><div class="jobhead"><div><h4>${j.name}</h4><div class="meta">${j.dept} · ${j.group}<br>${x.notificationDate}: ${fmt(j.date)} · ${x.lastDate}: ${fmt(j.last)}</div></div><span class="tag demo">${x.demo}</span></div><button class="expand" data-i="${i}">${x.expand}<span>⌄</span></button><div class="details" id="detail${i}"><div class="meta">${x.demoNote}<br>${x.status}: ${x.statuses[j.status]}</div><a class="action" href="#" onclick="demoAlert(event)">${x.notification}</a><a class="action secondary" href="#" onclick="demoAlert(event)">${x.syllabus}</a><a class="action" href="#" onclick="demoAlert(event)">${x.apply}</a><a class="action secondary" href="#" onclick="demoAlert(event)">${x.eligibility}</a><a class="action secondary" href="#" onclick="demoAlert(event)">${x.dates}</a><a class="action secondary" href="#" onclick="demoAlert(event)">${x.selection}</a><a class="action secondary" href="#" onclick="demoAlert(event)">${x.reminder}</a></div></article>`).join(""):`<div class="emptymsg">${x.empty}</div>`;document.querySelectorAll(".expand").forEach(b=>b.onclick=()=> $("detail"+b.dataset.i).classList.toggle("open"))}
+function demoAlert(e){e.preventDefault();alert(t().demoAlert)}
+["group","dept","status","search"].forEach(id=>$(id).addEventListener("input",render));
+$("prev").onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);renderCalendar()};
+$("next").onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);renderCalendar()};
+$("loginBtn").onclick=()=>alert(t().loginAlert);
+$("langBtn").onclick=()=>{lang=lang==="en"?"hi":"en";localStorage.setItem("upnc-language",lang);applyLanguage()};
+applyLanguage();
+let deferredInstallPrompt=null;
+const installButton=$("installBtn");
+window.addEventListener("beforeinstallprompt",event=>{
+ event.preventDefault();
+ deferredInstallPrompt=event;
+ installButton.hidden=false;
+});
+installButton.addEventListener("click",async()=>{
+ if(!deferredInstallPrompt){
+  alert(lang==="hi"?"यदि Install विकल्प उपलब्ध नहीं है, तो Chrome के मेन्यू में जाकर Install app या Add to Home screen चुनें।":"If the install prompt is unavailable, open the Chrome menu and choose Install app or Add to Home screen.");
+  return;
+ }
+ deferredInstallPrompt.prompt();
+ await deferredInstallPrompt.userChoice;
+ deferredInstallPrompt=null;
+ installButton.hidden=true;
+});
+window.addEventListener("appinstalled",()=>{installButton.hidden=true;});
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js"));
-</script></body></html>
+</script>
+</body>
+</html>
